@@ -3,6 +3,9 @@ from .models import Filme, Usuario
 from .forms import CriarContaForm, ForHomepage
 from django.views.generic import TemplateView, ListView, DetailView, FormView, UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from urllib.parse import urlencode
+from django.contrib.auth import login
+from django.views import View
 
 # Create your views here.
 class Homepage(FormView):
@@ -21,7 +24,7 @@ class Homepage(FormView):
         if usuarios:
             return reverse('filme:login')
         else:
-            return reverse('filme:criarconta')
+            return f"{reverse('filme:criarconta')}?{urlencode({'email': email})}"
 
 
 class Homefilmes(LoginRequiredMixin, ListView):
