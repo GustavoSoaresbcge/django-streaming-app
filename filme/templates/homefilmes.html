@@ -7,8 +7,6 @@ HomeFilmes Hashflix
 
 {% block head %}
 <style>
-    $itemGrow: 1.2;
-$duration: 250ms;
 
 html {
   scroll-behavior: smooth;
@@ -38,7 +36,7 @@ h1 {
 
     .item {
       padding: 0 2px;
-      transition: $duration all;
+      transition: 250ms all;
 
       &:hover {
         margin: 0 40px;
@@ -71,7 +69,7 @@ h1 {
   }
 }
 
-// Remove the arrow for Mobile
+/* Remove the arrow for Mobile */
 @media only screen and (max-width: 600px) {
   a.arrow__btn {
     display:none;
@@ -83,26 +81,28 @@ h1 {
 {% block content %}
 
 <main class='bg-primary_black min-h-screen w-full'>
-    <section class="min-h-screen relative bg-no-repeat bg-cover bg-center pb-8 pl-6 flex items-end showcase border-gray-600 border-b-8" style="background-image: url('{{ filme_destaque.thumb.url }}');">
-        <div>
-            <h2 class="text-6xl font-semibold text-white my-4">
-                {{ filme_destaque.titulo }}
-            </h2>
-            <p class=" w-11/12 md:w-5/12 font-medium text-white my-4">
-                {{ filme_destaque.descricao }}
-            </p>
-            <div class="flex my-4">
-                <a href="{% url 'filme:detalhesfilme' filme_destaque.pk %}">
-                    <button class="flex items-center bg-white py-2 px-5 rounded-md" style='color:black;'>
-                        <ion-icon name="play" class="text-2xl"></ion-icon>
-                        <span class="ml-3 font-medium " >
-                            Play
-                        </span>
-                    </button>
-                </a>
+    {% if filme_destaque %}
+        <section class="min-h-screen relative bg-no-repeat bg-cover bg-center pb-8 pl-6 flex items-end showcase border-gray-600 border-b-8" style="background-image: url('{{ filme_destaque.thumb.url }}');">
+            <div>
+                <h2 class="text-6xl font-semibold text-white my-4">
+                    {{ filme_destaque.titulo }}
+                </h2>
+                <p class=" w-11/12 md:w-5/12 font-medium text-white my-4">
+                    {{ filme_destaque.descricao }}
+                </p>
+                <div class="flex my-4">
+                    <a href="{% url 'filme:detalhesfilme' filme_destaque.pk %}">
+                        <button class="flex items-center bg-white py-2 px-5 rounded-md" style='color:black;'>
+                            <ion-icon name="play" class="text-2xl"></ion-icon>
+                            <span class="ml-3 font-medium " >
+                                Play
+                            </span>
+                        </button>
+                    </a>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    {% endif %}
 
 
     <section class='bg-primary_black bg-blend-multiply flex justify-center py-10'  style="background-image: url('{% static 'images/fundo_studio.jpg' %}');">
@@ -226,5 +226,17 @@ h1 {
     </section>
 
 </main>
+
+<script>
+document.querySelectorAll('a.arrow__btn').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const alvo = document.querySelector(link.getAttribute('href'));
+    if (alvo) {
+      alvo.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    }
+  });
+});
+</script>
 
 {% endblock %}
