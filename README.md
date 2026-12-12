@@ -2,7 +2,8 @@
  
 Plataforma de streaming de cursos inspirada na Netflix, feita com **Django**. Projeto pessoal e educacional para praticar back-end, modelagem de dados, autenticação de usuários e organização de uma aplicação web completa.
  
-> 🎥 **Demonstração em vídeo:** <!-- link do vídeo -->
+> 🎥 **Demonstração em vídeo:**
+https://lnkd.in/p/dRKMMHJQ
  
 ## Funcionalidades
  
