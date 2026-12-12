@@ -3,6 +3,9 @@ from .models import Filme, Usuario
 from .forms import CriarContaForm, ForHomepage
 from django.views.generic import TemplateView, ListView, DetailView, FormView, UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from urllib.parse import urlencode
+from django.contrib.auth import login
+from django.views import View
 
 # Create your views here.
 class Homepage(FormView):
@@ -21,7 +24,7 @@ class Homepage(FormView):
         if usuarios:
             return reverse('filme:login')
         else:
-            return reverse('filme:criarconta')
+            return f"{reverse('filme:criarconta')}?{urlencode({'email': email})}"
 
 
 class Homefilmes(LoginRequiredMixin, ListView):
@@ -65,6 +68,9 @@ class Paginaperfil(LoginRequiredMixin, UpdateView):
     model = Usuario
     fields = ['first_name', 'last_name', 'email']
 
+    def get_queryset(self):
+        return Usuario.objects.filter(pk=self.request.user.pk)
+
     def get_success_url(self):
         return reverse('filme:homefilmes')
 
@@ -79,3 +85,22 @@ class Criarconta(FormView):
 
     def get_success_url(self):
         return reverse('filme:login')
+
+    def get_initial(self):
+        initial = super().get_initial()
+        email = self.request.GET.get("email")
+        if email:
+            initial["email"] = email
+        return initial
+
+class LoginDemo(View):
+    def post(self, request):
+        usuario, criado = Usuario.objects.get_or_create(
+            username='teste',
+            defaults={'first_name': 'Usuário', 'last_name': 'Teste', 'email': 'teste@hashflix.com'},
+        )
+        if criado:
+            usuario.set_unusable_password()
+            usuario.save()
+        login(request, usuario, backend='django.contrib.auth.backends.ModelBackend')
+        return redirect('filme:homefilmes')

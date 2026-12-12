@@ -1,5 +1,5 @@
 from django.urls import path, reverse_lazy
-from .views import Homepage, Homefilmes, Detalhesfilme, Pesquisafilme, Paginaperfil, Criarconta
+from .views import Homepage, Homefilmes, Detalhesfilme, Pesquisafilme, Paginaperfil, Criarconta, LoginDemo
 from django.contrib.auth import views as auth_view
 
 app_name = ('filme')
@@ -15,5 +15,6 @@ urlpatterns = [
     path('criarconta/', Criarconta.as_view(), name='criarconta'),
     path('mudarsenha/', auth_view.PasswordChangeView.as_view(template_name='mudarsenha.html',
                                                              success_url=reverse_lazy('filme:homefilmes')), name='mudarsenha'),
+    path('login/demo/', LoginDemo.as_view(), name='logindemo'),
 ]
 

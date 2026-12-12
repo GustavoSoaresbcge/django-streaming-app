@@ -1,0 +1,101 @@
+[
+{
+  "model": "filme.filme",
+  "pk": 1,
+  "fields": {
+    "titulo": "Python Impressionador",
+    "thumb": "thumb_filmes/PYTHON_IMPRESSIONADOR_1280X725.png",
+    "descricao": "Melhor curso de Python da internet mundial.\r\nAprenda tudo que você precisa de Python para se destacar no Mercado.",
+    "categoria": "PROGRAMACAO",
+    "visualizacoes": 5,
+    "data_criacao": "2025-07-03T00:22:23Z"
+  }
+},
+{
+  "model": "filme.filme",
+  "pk": 2,
+  "fields": {
+    "titulo": "Excel Impressionador",
+    "thumb": "thumb_filmes/EXCEL_IMPRESSIONADOR_1280X725.png",
+    "descricao": "Curso de Excel impressionador para você mitar no Mercado de Trabalho\r\n\r\nAprenda Excel",
+    "categoria": "ANALISES",
+    "visualizacoes": 1,
+    "data_criacao": "2025-07-03T23:34:43Z"
+  }
+},
+{
+  "model": "filme.filme",
+  "pk": 3,
+  "fields": {
+    "titulo": "Power Point Impressionador",
+    "thumb": "thumb_filmes/POWER_POINT_IMPRESSIONADOR_1280X720.png",
+    "descricao": "Curso de PPT completo com técnicas de apresentação, falar em público e persuasão",
+    "categoria": "APRESENTACAO",
+    "visualizacoes": 0,
+    "data_criacao": "2025-07-03T23:36:19Z"
+  }
+},
+{
+  "model": "filme.filme",
+  "pk": 4,
+  "fields": {
+    "titulo": "Power BI Impressionador",
+    "thumb": "thumb_filmes/POWER_BI_IMPRESSIONADOR_1280X725.png",
+    "descricao": "Curso de Power BI Completo - Crie dashboards fantásticos",
+    "categoria": "ANALISES",
+    "visualizacoes": 0,
+    "data_criacao": "2025-07-03T23:37:21Z"
+  }
+},
+{
+  "model": "filme.filme",
+  "pk": 5,
+  "fields": {
+    "titulo": "VBA Impressionador",
+    "thumb": "thumb_filmes/VBA_IMPRESSIOANDOR_1280X725.png",
+    "descricao": "Curso de VBA impressionador - Programe em VBA no Excel",
+    "categoria": "PROGRAMACAO",
+    "visualizacoes": 4,
+    "data_criacao": "2025-07-03T23:38:15Z"
+  }
+},
+{
+  "model": "filme.filme",
+  "pk": 6,
+  "fields": {
+    "titulo": "SQL Impressionador",
+    "thumb": "thumb_filmes/SQL_IMPRESSIONADOR_1280X725.png",
+    "descricao": "Aprenda o que você precisa de SQL",
+    "categoria": "PROGRAMACAO",
+    "visualizacoes": 0,
+    "data_criacao": "2025-07-03T23:39:00Z"
+  }
+},
+{
+  "model": "filme.episodio",
+  "pk": 1,
+  "fields": {
+    "filme": 1,
+    "titulo": "Como sair do ZERO no Python em APENAS UMA HORA",
+    "video": "https://www.youtube.com/watch?v=GQpQha2Mfpg"
+  }
+},
+{
+  "model": "filme.episodio",
+  "pk": 2,
+  "fields": {
+    "filme": 1,
+    "titulo": "Como instalar o PyCharm",
+    "video": "https://www.youtube.com/watch?v=HNUq8X_0nlM"
+  }
+},
+{
+  "model": "filme.episodio",
+  "pk": 3,
+  "fields": {
+    "filme": 2,
+    "titulo": "Como sair do zero no Excel - Curso b�sico em 120 minutos",
+    "video": "https://www.youtube.com/watch?v=xrXYpn-wqIk"
+  }
+}
+]
