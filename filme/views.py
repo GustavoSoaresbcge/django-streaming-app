@@ -82,3 +82,22 @@ class Criarconta(FormView):
 
     def get_success_url(self):
         return reverse('filme:login')
+
+    def get_initial(self):
+        initial = super().get_initial()
+        email = self.request.GET.get("email")
+        if email:
+            initial["email"] = email
+        return initial
+
+class LoginDemo(View):
+    def post(self, request):
+        usuario, criado = Usuario.objects.get_or_create(
+            username='teste',
+            defaults={'first_name': 'Usuário', 'last_name': 'Teste', 'email': 'teste@hashflix.com'},
+        )
+        if criado:
+            usuario.set_unusable_password()
+            usuario.save()
+        login(request, usuario, backend='django.contrib.auth.backends.ModelBackend')
+        return redirect('filme:homefilmes')
