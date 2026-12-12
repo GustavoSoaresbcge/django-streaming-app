@@ -22,7 +22,7 @@
                     Sair
                 </button>
             </a>
-            {% else %}
+            {% elif request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'logout' %}
             <a href="{% url 'filme:login' %}">
                 <button class="bg-red-600 text-white py-1 px-3 rounded-md">
                     Login
